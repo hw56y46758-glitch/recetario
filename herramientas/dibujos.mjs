@@ -109,6 +109,16 @@ const enCaja = (x0, y0, x1, y1) => (R) => [entre(R, x0, x1), entre(R, y0, y1)];
 
 /* ---- Los platos ---- */
 const DIBUJOS = {
+  'pure-suave-de-patata'() {
+    const R = azar(145);
+    let t = '<defs>' + cir('pure', 0.35, 0.28, 0.84, [0, '#fffbea'], [0.55, '#f4e3b2'], [1, '#d6bd7e']) + '</defs>' + mesa('#c7dce0', '#8fb5bd') + plato(352);
+    for (const [x, y] of [[600, 240], [760, 400], [600, 560], [440, 400]]) {
+      t += E(x+9, y+10, 64, 45, '#a18d6a', 'opacity=".22" filter="url(#d4)"');
+      t += G(P(mancha(R, x, y, 65, 53, 0.05, 14), 'url(#pure)') + E(x-5, y-10, 32, 24, '#fff7de', 'opacity=".4" filter="url(#d4)"'), 'filter="url(#v3)"');
+    }
+    return t;
+  },
+
   'endivias-con-queso-azul'() {
     const R = azar(11);
     let t = `<defs>${lin('endi', 0, 1, 0, 0, [0, '#fffdf0'], [0.45, '#fdf8d6'], [0.78, '#eef0a4'], [1, '#b9cf5e'])}${lin('endi2', 0, 1, 0, 0, [0, '#f4edc6'], [0.6, '#f0ecb4'], [1, '#cddc7c'])}</defs>` + mesa('#f9cdb9', '#ef9f80') + plato(352);

@@ -1,6 +1,14 @@
 {
-  "revision": "2026-12-26",
+  "revision": "2026-12-27",
   "novedades": [
+    {
+      "fecha": "2026-12-27",
+      "titulo": "Puré suave de patata",
+      "texto": "Nueva ficha probada en Básicos, Salsas.",
+      "recetas": [
+        "pure-suave-de-patata"
+      ]
+    },
     {
       "fecha": "2026-12-26",
       "titulo": "Se abre el recetario",

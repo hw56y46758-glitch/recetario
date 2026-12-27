@@ -34,6 +34,7 @@
 
     "huevo": { "nombre": "huevos medianos, talla M", "uno": "huevo", "varios": "huevos", "seccion": "despensa", "unidad": "ud", "venta": { "tam": 6 }, "lleva": ["huevo"] },
     "leche-entera": { "nombre": "leche entera", "seccion": "despensa", "unidad": "ml", "venta": { "tam": 1000 }, "lleva": ["leche"], "lactosa": "si" },
+    "nata": { "nombre": "nata líquida al 35 %", "seccion": "despensa", "unidad": "ml", "venta": { "tam": 200 }, "lleva": ["leche"], "lactosa": "si" },
     "mantequilla": { "nombre": "mantequilla sin sal", "seccion": "despensa", "unidad": "g", "venta": { "tam": 250 }, "lleva": ["leche"], "lactosa": "si" },
     "queso-azul": { "nombre": "queso azul", "seccion": "despensa", "unidad": "g", "venta": { "tam": 25 }, "lleva": ["leche"], "lactosa": "si", "gluten": "mira", "mirar": ["gluten", "huevo"] },
     "queso-crema": { "nombre": "queso crema para untar", "seccion": "despensa", "unidad": "g", "venta": { "tam": 200, "uno": "tarrina de 200 g de queso crema", "varios": "tarrinas de 200 g de queso crema" }, "lleva": ["leche"], "lactosa": "si", "gluten": "mira", "mirar": ["gluten"] },
