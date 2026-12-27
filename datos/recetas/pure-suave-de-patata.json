@@ -1,0 +1,173 @@
+{
+  "slug": "pure-suave-de-patata",
+  "nombre": "Puré suave de patata para bombones de rabo de toro",
+  "categoria": "basicos",
+  "subcategoria": "salsas",
+  "resumen": "Puré fino y cremoso, de sabor suave, pensado para acompañar bombones de rabo de toro y mantener la forma al servirlo con manga.",
+  "principal": "patata",
+  "imagen": {
+    "tipo": "dibujo",
+    "alt": "Cuatro puntos de puré de patata cremoso en un plato"
+  },
+  "raciones": {
+    "base": 5,
+    "unidad": "personas",
+    "nota": "como guarnición de diez bombones, dos por persona"
+  },
+  "tiempo": {
+    "total": 35,
+    "trabajo": 15
+  },
+  "dificultad": "facil",
+  "estado": "probada",
+  "temporada": [],
+  "todoElAno": true,
+  "vispera": false,
+  "sinGluten": false,
+  "sinLactosa": false,
+  "antelacion": [
+    {
+      "cuando": "Si se prepara por la mañana",
+      "que": "Enfriar rápidamente en un recipiente poco profundo y refrigerar a 4 °C o menos; recalentar antes de rellenar la manga."
+    }
+  ],
+  "alergenos": {
+    "lleva": [
+      {
+        "id": "leche",
+        "por": "mantequilla y nata"
+      }
+    ],
+    "trazas": [],
+    "otras": [
+      {
+        "que": "Patata",
+        "por": "puede causar alergia en personas sensibles"
+      }
+    ],
+    "noConviene": [
+      "Alergia a las proteínas de la leche; contiene lactosa."
+    ],
+    "cambios": []
+  },
+  "precauciones": [
+    {
+      "titulo": "Conservación",
+      "texto": "Refrigerar antes de dos horas; recalentar solo la cantidad que se vaya a servir, hasta alcanzar 74 °C en el centro."
+    }
+  ],
+  "herramientas": [
+    {
+      "que": "Olla mediana, 2–3 litros",
+      "siNo": "Cazuela suficientemente amplia"
+    },
+    {
+      "que": "Colador",
+      "siNo": "Escurrir con cuidado usando una tapa"
+    },
+    {
+      "que": "Pasapurés",
+      "siNo": "Tenedor; no usar batidora"
+    },
+    {
+      "que": "Manga pastelera de boquilla lisa",
+      "siNo": "Dos cucharas pequeñas"
+    }
+  ],
+  "partes": [
+    {
+      "titulo": "Puré",
+      "ingredientes": [
+        {
+          "id": "patata",
+          "nombre": "patata pelada, preferiblemente Agria",
+          "cantidad": 515,
+          "unidad": "g"
+        },
+        {
+          "id": "mantequilla",
+          "nombre": "mantequilla sin sal",
+          "cantidad": 103,
+          "unidad": "g"
+        },
+        {
+          "id": "nata",
+          "nombre": "nata líquida al 35 %",
+          "cantidad": 30,
+          "unidad": "ml"
+        },
+        {
+          "id": "sal",
+          "nombre": "sal fina",
+          "cantidad": 2.5,
+          "unidad": "g",
+          "ajuste": "prueba",
+          "nota": "ajusta al gusto"
+        }
+      ]
+    }
+  ],
+  "alEscalar": {
+    "tiempo": "Depende del tamaño de los trozos; no multipliques el tiempo.",
+    "molde": "Usa una olla que permita cubrir la patata de agua.",
+    "sabor": "Mantequilla al 20 % del peso de patata; nata al 6 % aproximadamente; corregir la sal al final."
+  },
+  "pasos": [
+    {
+      "titulo": "Cuece la patata",
+      "texto": "Pela y trocea {patata}. Cúbrela con agua y cuece a fuego medio hasta que esté muy tierna.",
+      "punto": "El tenedor atraviesa el centro sin resistencia y el trozo se rompe fácilmente."
+    },
+    {
+      "titulo": "Escurre y machaca",
+      "texto": "Escurre toda el agua, deja salir el vapor un minuto y aplasta aún caliente con el pasapurés o tenedor."
+    },
+    {
+      "titulo": "Incorpora la mantequilla",
+      "texto": "Añade {mantequilla} en tres tandas, mezclando suavemente hasta que se funda cada porción."
+    },
+    {
+      "titulo": "Añade la nata y la sal",
+      "texto": "Templa {nata} sin hervir, incorpórala poco a poco y ajusta con {sal}.",
+      "punto": "Cremoso, fino y con cuerpo suficiente para conservar su forma."
+    },
+    {
+      "titulo": "Emplata",
+      "texto": "Con una manga pastelera y boquilla lisa, coloca cuatro puntos de puré alrededor de cada bombón."
+    }
+  ],
+  "arreglos": [
+    {
+      "si": "Demasiado espeso",
+      "haz": "Añade muy poco de nata templada y mezcla con suavidad."
+    },
+    {
+      "si": "Demasiado líquido",
+      "haz": "Deja evaporar el exceso de humedad a fuego muy suave, sin batir."
+    }
+  ],
+  "bebida": {
+    "con": "Vino tinto suave si acompaña un guiso de carne.",
+    "sin": "Agua con gas."
+  },
+  "consejos": [
+    "No añadir ajo ni hierbas: el puré debe suavizar el sabor intenso del rabo.",
+    "Si se prepara antes, guardar en un táper y recalentar suavemente; rellenar la manga justo antes de servir."
+  ],
+  "variantes": [
+    {
+      "nombre": "Tanda grande",
+      "texto": "790 g de patata pelada, 158–160 g de mantequilla, 45–46 ml de nata y 4 g de sal."
+    }
+  ],
+  "conservacion": {
+    "neveraDias": 1,
+    "congeladorMeses": 0,
+    "texto": "Preferiblemente consumir el mismo día o al siguiente. Enfriar rápidamente y refrigerar a 4 °C o menos; no dejarlo a temperatura ambiente. Recalentar solo una vez."
+  },
+  "sinContrastar": [
+    "El tiempo total y de trabajo es orientativo: se cuece hasta que la patata esté tierna."
+  ],
+  "alta": "2026-12-27",
+  "revisada": "2026-12-27"
+}
