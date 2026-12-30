@@ -45,9 +45,18 @@ self.addEventListener('fetch', (e) => {
 async function pagina(clave, donde, r) {
   const c = await caches.open(donde);
   const guardada = await c.match(clave);
-  const red = fetch(clave, { cache: 'no-cache' }).then(async (n) => { if (n.ok && !n.redirected) await c.put(clave, n.clone()); return n; });
+  // La portada debe consultar la publicación actual, sin reutilizar una versión HTTP antigua.
+  const portada = clave === BASE;
+  const url = new URL(clave, self.location.origin);
+  if (portada) url.searchParams.set('_recetario_actual', Date.now().toString());
+  const red = fetch(url.href, { cache: portada ? 'no-store' : 'no-cache' }).then(async (n) => {
+    if (n.ok && !n.redirected) {
+      try { await c.put(clave, n.clone()); } catch {}
+    }
+    return n;
+  });
   try {
-    const n = guardada ? await Promise.race([red, new Promise((_, no) => { setTimeout(() => no(new Error('tarda')), 4000); })]) : await red;
+    const n = guardada && !portada ? await Promise.race([red, new Promise((_, no) => { setTimeout(() => no(new Error('tarda')), 4000); })]) : await red;
     if (n.status >= 500 && guardada) return guardada;
     return n;
   } catch {
