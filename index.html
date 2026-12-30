@@ -1845,8 +1845,45 @@ document.addEventListener('submit', (e) => {
 });
 $('#q')?.addEventListener('input', (e) => { F.q = e.target.value; filtrar(); });
 
-/* ---- Un solo archivo: no hay otra versión que buscar ---- */
-const ponerseAlDia = () => {};
+/* ---- Actualizar al abrir y al volver al Recetario ---- */
+function huellaPublicacion(doc, fichas, minis) {
+  let h = 2166136261;
+  const partes = [
+    ...fichas.map((a) => a.outerHTML),
+    ...minis,
+    ...Array.from(doc.querySelectorAll('style, script:not([type]):not([src])'), (x) => x.textContent)
+  ];
+  for (const parte of partes) {
+    for (let i = 0; i < parte.length; i++) h = Math.imul(h ^ parte.charCodeAt(i), 16777619);
+    h = Math.imul(h ^ 0xff, 16777619);
+  }
+  return h >>> 0;
+}
+const huellaActual = huellaPublicacion(document, [...SUELTAS.values()], Object.values(MINI));
+let comprobando = false, ultimaComprobacion = 0;
+async function ponerseAlDia() {
+  if (location.protocol !== 'https:' || !location.pathname.startsWith(BASE) || document.visibilityState !== 'visible' ||
+      comprobando || Date.now() - ultimaComprobacion < 10000 || $('#v-cocina')?.open) return;
+  if (document.activeElement?.matches('input, textarea, select')) return;
+  comprobando = true;
+  ultimaComprobacion = Date.now();
+  try {
+    const url = new URL(BASE, location.origin);
+    url.searchParams.set('_recetario_actual', Date.now().toString());
+    const res = await fetch(url.href, { cache: 'no-store' });
+    if (!res.ok) return;
+    const nuevo = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const fichas = [...nuevo.querySelectorAll('#sueltas .ficha')];
+    if (!fichas.length || !nuevo.querySelector('#menus')) return;
+    const minis = Array.from(nuevo.querySelectorAll('#menus .fila img'), (img) => img.getAttribute('src'));
+    if (huellaPublicacion(nuevo, fichas, minis) === huellaActual || document.visibilityState !== 'visible' ||
+        $('#v-cocina')?.open || document.activeElement?.matches('input, textarea, select')) return;
+    const destino = new URL(location.href);
+    destino.searchParams.set('_recetario_actual', Date.now().toString());
+    location.replace(destino.href);
+  } catch { /* Sin conexión: conserva la copia y vuelve a comprobar al regresar. */ }
+  finally { comprobando = false; }
+}
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   pintarHoy();
@@ -1855,6 +1892,8 @@ document.addEventListener('visibilitychange', () => {
 });
 addEventListener('pageshow', (e) => { if (e.persisted) { pintarHoy(); ponerseAlDia(); } });
 setInterval(pintarHoy, 60000);
+setInterval(ponerseAlDia, 60000);
+addEventListener('focus', ponerseAlDia);
 
 if (desdeIcono) navigator.storage?.persist?.().catch(() => {});
 
@@ -1870,6 +1909,7 @@ pintarCronos();
 const suelta = $('main .ficha');
 if (suelta) prepararFicha(suelta);
 if (receta[pedida]) abrirFicha(pedida);
+ponerseAlDia();
 
 })();
 </script>
